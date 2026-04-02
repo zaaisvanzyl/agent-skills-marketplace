@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agentskills.dev/schema/skill-manifest.schema.json",
+  "title": "SkillManifest",
+  "description": "Schema for an agent skill package manifest.",
+  "type": "object",
+  "required": ["name", "version", "description", "author", "category"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Unique skill identifier. Lowercase, hyphen-separated.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "examples": ["web-search", "github-tools", "memory-store"]
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of the skill.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.]+)?$",
+      "examples": ["1.0.0", "0.2.1-beta"]
+    },
+    "description": {
+      "type": "string",
+      "description": "Short human-readable description of what the skill does.",
+      "maxLength": 280
+    },
+    "author": {
+      "type": "object",
+      "description": "Author or publisher of the skill.",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Author's name or organisation."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Author's website or profile URL."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Contact email."
+        }
+      }
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary category for skill discovery.",
+      "enum": [
+        "search",
+        "code",
+        "data",
+        "communication",
+        "memory",
+        "browser",
+        "finance",
+        "productivity",
+        "devops",
+        "media",
+        "other"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "Free-form tags for search and filtering.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true,
+      "maxItems": 10,
+      "examples": [["web", "scraping", "firecrawl"]]
+    },
+    "compatibility": {
+      "type": "array",
+      "description": "Agent runtimes / LLMs this skill is compatible with.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "claude",
+          "gpt",
+          "gemini",
+          "llama",
+          "mistral",
+          "open-source",
+          "any"
+        ]
+      },
+      "uniqueItems": true,
+      "default": ["any"]
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to the skill's source code repository.",
+      "examples": ["https://github.com/example/my-skill"]
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Documentation or landing page URL."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier.",
+      "examples": ["MIT", "Apache-2.0", "GPL-3.0"]
+    },
+    "install": {
+      "type": "object",
+      "description": "Installation instructions.",
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Shell command to install the skill.",
+          "examples": ["npx install-skill web-search", "pip install agent-skill-web-search"]
+        },
+        "type": {
+          "type": "string",
+          "description": "Package manager / install method.",
+          "enum": ["npm", "pip", "brew", "manual", "curl", "other"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any additional setup notes or prerequisites.",
+          "maxLength": 500
+        }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "description": "MCP (Model Context Protocol) server configuration, if the skill exposes an MCP server.",
+      "required": ["transport"],
+      "additionalProperties": false,
+      "properties": {
+        "transport": {
+          "type": "string",
+          "description": "MCP transport type.",
+          "enum": ["stdio", "sse", "websocket"]
+        },
+        "command": {
+          "type": "string",
+          "description": "Command to launch the MCP server.",
+          "examples": ["node dist/server.js", "python -m my_skill.server"]
+        },
+        "args": {
+          "type": "array",
+          "description": "Arguments passed to the MCP server command.",
+          "items": { "type": "string" }
+        },
+        "env": {
+          "type": "object",
+          "description": "Environment variables required by the MCP server.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["description"],
+            "properties": {
+              "description": { "type": "string" },
+              "required": { "type": "boolean", "default": true },
+              "default": { "type": "string" }
+            }
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Base URL for SSE or WebSocket transports."
+        }
+      }
+    }
+  }
+}

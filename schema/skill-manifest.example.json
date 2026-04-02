@@ -1,0 +1,30 @@
+{
+  "name": "web-search",
+  "version": "1.2.0",
+  "description": "Give your agent real-time web search via Tavily. Returns structured results with snippets, scores, and source URLs.",
+  "author": {
+    "name": "Machina Ventures",
+    "url": "https://machinaventures.xyz"
+  },
+  "category": "search",
+  "tags": ["web", "search", "tavily", "realtime"],
+  "compatibility": ["claude", "gpt", "open-source"],
+  "repository": "https://github.com/machina-ventures/skill-web-search",
+  "license": "MIT",
+  "install": {
+    "type": "npm",
+    "command": "npx install-skill web-search",
+    "notes": "Requires a TAVILY_API_KEY environment variable."
+  },
+  "mcp": {
+    "transport": "stdio",
+    "command": "node",
+    "args": ["dist/server.js"],
+    "env": {
+      "TAVILY_API_KEY": {
+        "description": "Your Tavily API key from https://app.tavily.com",
+        "required": true
+      }
+    }
+  }
+}
